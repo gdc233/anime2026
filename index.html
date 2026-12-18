@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>2026年度番剧评选</title>
+<style>
+
+:root{
+ color-scheme:dark;
+ --bg:#080d1b;--panel:#111a2c;--panel2:#17243b;--line:#293956;
+ --muted:#9aabc7;--text:#f2f6ff;--accent:#9b8cff;--cyan:#6ee7f9;
+ --shadow:0 16px 38px #0005;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at 12% -8%,#27366a 0,transparent 34%),
+ radial-gradient(ellipse at 100% 20%,#17294a 0,transparent 30%),var(--bg);
+ color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+main{max-width:1180px;margin:auto;padding:34px 22px 64px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;padding:4px 0 20px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.18;margin:0 0 10px;letter-spacing:.015em}
+.sub{color:var(--muted);margin:0;max-width:620px;font-size:14px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{
+ border:1px solid #354666;background:#17243b;color:#eaf0ff;padding:10px 14px;
+ border-radius:12px;cursor:pointer;font-weight:650;font-size:13px;
+ transition:transform .16s,border-color .16s,background .16s;
+}
+.btn:hover{border-color:var(--accent);background:#202e4b}
+.btn:active,.add:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#7659df,#514bd0);border:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 22px}
+.stat{
+ background:linear-gradient(145deg,#15213a,#10192b);border:1px solid var(--line);
+ border-radius:15px;padding:12px 15px;color:var(--muted);font-size:12px;
+ box-shadow:0 8px 22px #0002;
+}
+.stat b{display:block;color:var(--text);font-size:23px;line-height:1.2;margin-bottom:4px;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.cell{
+ background:linear-gradient(155deg,#17243d 0%,#10192b 75%);
+ border:1px solid #2b3b5a;border-radius:18px;min-height:245px;padding:15px;
+ display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow);
+}
+.cell-head{display:flex;gap:9px;align-items:center;margin-bottom:12px}
+.cell-no{flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,#7659df,#3f65b8);color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;box-shadow:0 4px 12px #0003}
+.cell-head input{
+ font-size:15px;font-weight:760;background:transparent;color:var(--text);
+ border:0;border-bottom:1px dashed #566989;min-width:0;width:100%;
+ padding:5px 2px;outline:none;
+}
+.cell-head input:focus{border-color:var(--cyan)}
+.count{font-size:11px;color:#d4dcf1;white-space:nowrap;background:#2a3957;padding:4px 9px;border-radius:20px}
+.items{display:flex;flex-direction:column;gap:8px;flex:1}
+.anime{
+ display:flex;align-items:center;gap:9px;background:#0c1526;
+ border:1px solid #263653;border-radius:12px;padding:8px;min-width:0;
+}
+.anime img{width:44px;height:60px;object-fit:cover;border-radius:8px;background:#263653;flex:none}
+.anime .anime-title{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.4}
+.anime small{display:block;color:var(--muted);white-space:nowrap;font-size:10px;margin-top:4px}
+.remove{border:0;background:#2b1d32;color:#ffb4c0;font-size:18px;line-height:1;border-radius:8px;cursor:pointer;padding:5px 8px}
+.empty{
+ color:#8191ae;text-align:center;padding:24px 8px;border:1px dashed #354665;
+ border-radius:12px;font-size:12px;background:#0c1524;
+}
+.add{
+ margin-top:12px;width:100%;border:1px dashed #6678a0;background:#1a2944;
+ color:#e1eaff;border-radius:11px;padding:10px;cursor:pointer;font-weight:650;font-size:13px;
+}
+.add:hover{background:#263858;border-color:#9b8cff}
+.note{color:#8fa0bd;font-size:11px;line-height:1.6;margin:18px 2px 0}
+.footer{margin-top:12px;color:#7183a3;font-size:11px;line-height:1.6}
+.status{font-size:12px;color:#aebcda;margin:8px 2px 0;min-height:18px}
+dialog{
+ width:min(680px,calc(100% - 24px));max-height:86vh;border:1px solid #455879;
+ border-radius:22px;background:#111b30;color:var(--text);padding:0;box-shadow:0 24px 80px #000b;
+}
+dialog::backdrop{background:#020617c9;backdrop-filter:blur(5px)}
+.modal{padding:20px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.modal h2{font-size:20px;margin:0;font-weight:760}
+.close{border:0;background:#25334e;color:var(--text);font-size:22px;line-height:1;border-radius:10px;width:38px;height:38px;cursor:pointer}
+.searchrow{display:grid;grid-template-columns:1fr 145px;gap:9px;margin:15px 0}
+.searchrow input,.searchrow select{
+ width:100%;min-width:0;background:#0a1426;border:1px solid #344666;
+ border-radius:12px;color:var(--text);padding:12px;font:inherit;outline:none;
+}
+.searchrow input:focus,.searchrow select:focus{border-color:var(--accent)}
+.results{overflow:auto;max-height:52vh;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.result{
+ display:flex;align-items:center;gap:11px;background:#192740;border:1px solid #304361;
+ border-radius:13px;padding:9px;
+}
+.result img{width:42px;height:58px;object-fit:cover;border-radius:7px;background:#263653;flex:none}
+.result .info{flex:1;min-width:0}
+.result strong{display:block;overflow-wrap:anywhere;font-size:13px;line-height:1.4}
+.result small{color:var(--muted);font-size:11px}
+.result button{
+ border:1px solid #6579a2;background:#2a3b5b;color:white;border-radius:9px;
+ padding:8px 11px;cursor:pointer;font-weight:650;font-size:12px;white-space:nowrap;
+}
+.result button:disabled{opacity:.45;cursor:default}
+.loading{color:var(--muted);padding:22px 12px;text-align:center;font-size:13px}
+@media(max-width:760px){
+ main{padding:25px 16px 46px}
+ .top{display:block;padding-bottom:15px}
+ .actions{margin-top:17px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .btn{padding:10px 6px;font-size:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cell{padding:11px;min-height:205px;border-radius:15px}
+ .cell-head{gap:6px;margin-bottom:9px}
+ .cell-head input{font-size:13px}
+ .count{font-size:10px;padding:3px 7px}
+ .anime{gap:7px;padding:6px}
+ .anime img{width:37px;height:52px}
+ .anime .anime-title{font-size:12px}
+ .remove{font-size:16px;padding:4px 6px}
+ .empty{padding:18px 5px;font-size:11px}
+ .add{font-size:12px;padding:9px 5px}
+ .stats{gap:8px;margin:14px 0 17px}
+ .stat{padding:10px;border-radius:12px;font-size:10px}
+ .stat b{font-size:20px}
+}
+@media(max-width:360px){
+ main{padding-left:11px;padding-right:11px}
+ .grid{grid-template-columns:1fr}
+ .actions{grid-template-columns:1fr}
+ .btn{font-size:13px}
+}
+@media(min-width:761px){
+ .cell{min-height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
+</style>
+</head>
+<body>
+<main>
+ <div class="top">
+  <div><h1>2026年度番剧评选</h1><p class="sub">为 2026 年看过的动画颁发你的年度奖项。12 个分类均可自定义名称，同一部作品也可以入选多个奖项。</p></div>
+  <div class="actions">
+   <button class="btn" id="refresh">↻ 更新番剧库</button>
+   <button class="btn" id="export">导出九宫格</button>
+   <button class="btn" id="import">导入九宫格</button>
+   <input id="file" type="file" accept="application/json" hidden>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="catalogCount">载入中</b>番剧库条目</div>
+  <div class="stat"><b id="selectedCount">0</b>已放入九宫格</div>
+  <div class="stat"><b>12</b>个自定义分类</div>
+ </div>
+ <section class="grid" id="grid"></section>
+ <p class="note">数据源：Bangumi 官方 API（2026 年带有「日本」标签的动画条目，涵盖 TV、剧场版、OVA、ONA 等类型）。优先显示中文名；目录缓存在当前浏览器 7 天。收录范围取决于 Bangumi 的条目与日期资料。</p>
+ <div class="status" id="status"></div>
+ <div class="footer">提示：同一部作品可以放入多个分类。点击分类名称即可编辑；点击“＋添加番剧”可搜索并多选。封面由数据源提供，图片加载速度取决于图片服务器。</div>
+</main>
+<dialog id="picker"><div class="modal">
+ <div class="modal-head"><h2 id="modalTitle">添加番剧</h2><button class="close" id="close">×</button></div>
+ <div class="searchrow"><input id="query" placeholder="搜索作品中文名 / 原名"><select id="season"><option value="all">全部季度</option><option value="冬季">冬季 · 1月</option><option value="春季">春季 · 4月</option><option value="夏季">夏季 · 7月</option><option value="秋季">秋季 · 10月</option></select></div>
+ <div class="results" id="results"><div class="loading">正在准备番剧库…</div></div>
+</div></dialog>
+<script>
+const KEY='anime2026_ninegrid_v1';
+const CATALOG_KEY='anime2026_bangumi_catalog_v3';
+const CACHE_TTL=7*24*60*60*1000;
+const API='https://api.bgm.tv/v0';
+const PAGE_SIZE=50;
+const defaults=['年度最佳动画','最佳原创','最佳漫改','最佳轻改','最佳剧情','最佳画面','最想安利','最失望','最治愈','最佳续作','最佳恋爱','最佳配乐'];
+let state=loadState(), catalog=[], activeCell=0, loading=false;
+
+function migrateState(x){
+ const oldDefaults=['最喜欢','必看新番','热血战斗','恋爱日常','奇幻异世界','悬疑推理','续作系列','待补番','其他收藏'];
+ const cells=Array.isArray(x?.cells)?x.cells:[];
+ const migrated=defaults.map((name,i)=>{
+  const old=cells[i];
+  if(!old)return {name,items:[]};
+  const oldName=String(old.name||'').trim();
+  // 更新旧版默认分类名称；用户自己改过的名称则保留。
+  const keepName=oldName && !oldDefaults.includes(oldName) ? oldName : name;
+  return {name:keepName,items:Array.isArray(old.items)?old.items:[]};
+ });
+ return {...(x||{}),cells:migrated};
+}
+function loadState(){
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(x&&Array.isArray(x.cells)&&x.cells.length>=9)return migrateState(x);
+ }catch(e){}
+ return {cells:defaults.map(name=>({name,items:[]}))};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('浏览器存储空间不足，建议先导出备份')}renderGrid()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setStatus(s){document.getElementById('status').textContent=s}
+function renderGrid(){
+ const grid=document.getElementById('grid');
+ grid.innerHTML=state.cells.map((c,i)=>`<article class="cell"><div class="cell-head"><span class="cell-no">${String(i+1).padStart(2,"0")}</span><input aria-label="分类名称" data-name="${i}" value="${esc(c.name)}" maxlength="30"><span class="count">${c.items.length} 部</span></div><div class="items">${c.items.length?c.items.map((a,j)=>`<div class="anime">${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" referrerpolicy="no-referrer">`:'<div style="width:48px;height:64px;flex:none;border-radius:7px;background:#263653;display:grid;place-items:center;color:#8292b3">封面</div>'}<div class="anime-title"><span>${esc(a.title)}</span><small>${esc(a.season||'')}</small></div><button class="remove" title="移除" data-remove="${i}:${j}">×</button></div>`).join(''):'<div class="empty">这里还没有番剧<br>点击下方按钮添加</div>'}</div><button class="add" data-add="${i}">＋ 添加番剧</button></article>`).join('');
+ grid.querySelectorAll('[data-name]').forEach(el=>el.addEventListener('change',e=>{state.cells[+e.target.dataset.name].name=e.target.value.trim()||`分类 ${+e.target.dataset.name+1}`;save()}));
+ grid.querySelectorAll('[data-add]').forEach(el=>el.addEventListener('click',()=>openPicker(+el.dataset.add)));
+ grid.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{let [i,j]=el.dataset.remove.split(':').map(Number);state.cells[i].items.splice(j,1);save()}));
+ document.getElementById('selectedCount').textContent=state.cells.reduce((n,c)=>n+c.items.length,0);
+}
+function seasonNameFromDate(date){
+ if(!date||!/^2026-\d{2}/.test(date))return '年份未注明';
+ const month=Number(date.slice(5,7));
+ if(month<=3)return '冬季'; if(month<=6)return '春季'; if(month<=9)return '夏季'; return '秋季';
+}
+function normalize(a){
+ const original=a.name||'';
+ const chinese=a.name_cn||'';
+ const title=chinese||original||'未命名作品';
+ const images=a.images||{};
+ return {id:String(a.id??''),title,originalTitle:original,season:seasonNameFromDate(a.date),date:a.date||'',url:a.url||`https://bgm.tv/subject/${a.id}`,image:images.large||images.common||images.medium||images.grid||images.small||'',score:a.score||''};
+}
+function uniqueAndSort(rows){
+ const seen=new Set();
+ return rows.filter(a=>{if(!a.id||seen.has(a.id))return false;seen.add(a.id);return true})
+ .sort((a,b)=>['冬季','春季','夏季','秋季'].indexOf(a.season)-['冬季','春季','夏季','秋季'].indexOf(b.season)||a.title.localeCompare(b.title,'zh-CN'));
+}
+function readCache(){
+ try{const x=JSON.parse(localStorage.getItem(CATALOG_KEY));if(x&&Array.isArray(x.items))return x}catch(e){}
+ return null;
+}
+function writeCache(items){
+ try{localStorage.setItem(CATALOG_KEY,JSON.stringify({savedAt:Date.now(),items}))}
+ catch(e){setStatus('目录已载入，但本机存储空间不足，未能保存缓存。')}
+}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function fetchPage(url, options={}){
+ let lastError;
+ for(let attempt=0;attempt<4;attempt++){
+  try{
+   const r=await fetch(url,{
+    ...options,
+    headers:{'Accept':'application/json',...(options.headers||{})}
+   });
+   if(r.status===429){
+    const retry=Number(r.headers.get('Retry-After'))*1000;
+    await sleep(Math.max(retry||0,1500*(attempt+1)));
+    continue;
+   }
+   if(!r.ok){
+    let detail='';
+    try{detail=(await r.text()).slice(0,240)}catch(_){}
+    throw new Error(`Bangumi 接口返回 HTTP ${r.status}${detail?`：${detail}`:''}`);
+   }
+   return await r.json();
+  }catch(e){
+   lastError=e;
+   if(attempt<3)await sleep(800*Math.pow(2,attempt));
+  }
+ }
+ throw lastError||new Error('请求失败，请稍后重试');
+}
+async function getYearCatalog(){
+ let all=[],offset=0,total=Infinity;
+ const seen=new Set();
+ const body={
+  keyword:'',
+  sort:'heat',
+  filter:{
+   type:[2],
+   tag:['日本'],
+   air_date:['>=2026-01-01','<2027-01-01']
+  }
+ };
+ while(offset<total){
+  const url=`${API}/search/subjects?limit=${PAGE_SIZE}&offset=${offset}`;
+  const json=await fetchPage(url,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(body)
+  });
+  const data=Array.isArray(json.data)?json.data:[];
+  if(!data.length)break;
+
+  let added=0;
+  for(const item of data){
+   const normalized=normalize(item);
+   if(normalized.id&&!seen.has(normalized.id)){
+    seen.add(normalized.id);
+    all.push(normalized);
+    added++;
+   }
+  }
+
+  const reportedTotal=Number(json.total);
+  if(Number.isFinite(reportedTotal)&&reportedTotal>=0)total=reportedTotal;
+  else if(data.length<PAGE_SIZE)total=offset+data.length;
+
+  offset+=data.length;
+  document.getElementById('catalogCount').textContent=all.length;
+  setStatus(`正在从 Bangumi 获取 2026 年日本动画：已收录 ${all.length} 部（已翻页 ${offset}${Number.isFinite(total)?` / ${total}`:''}）…`);
+
+  if(offset>=total)break;
+  if(added===0)break;
+  if(data.length<PAGE_SIZE && (!Number.isFinite(total)||offset>=total))break;
+  await sleep(500);
+ }
+ return all;
+}
+async function loadCatalog(force=false){
+ if(loading)return;
+ const cached=readCache();
+ if(!force&&cached&&Array.isArray(cached.items)&&cached.items.length){
+  catalog=cached.items;
+  document.getElementById('catalogCount').textContent=catalog.length;
+  setStatus(`已使用本机缓存（${new Date(cached.savedAt).toLocaleString()}）。`);
+  renderResults();
+  if(Date.now()-cached.savedAt<CACHE_TTL)return;
+  setStatus('本机缓存已过期，正在后台更新…');
+ }
+ loading=true;
+ const out=document.getElementById('results');
+ if(!catalog.length)out.innerHTML='<div class="loading">正在从 Bangumi 获取 2026 年日本动画目录…</div>';
+ try{
+  const rows=await getYearCatalog();
+  catalog=uniqueAndSort(rows);
+  if(!catalog.length)throw new Error('Bangumi 暂未返回带有「日本」标签的 2026 年动画条目');
+  writeCache(catalog);
+  document.getElementById('catalogCount').textContent=catalog.length;
+  setStatus(`Bangumi 日本动画目录更新完成：${catalog.length} 部。已缓存 7 天。`);
+  renderResults();
+ }catch(e){
+  if(catalog.length){setStatus(`暂时无法更新，继续使用本机已有的 ${catalog.length} 部缓存。原因：${e.message}`);renderResults();}
+  else{out.innerHTML=`<div class="loading">Bangumi 番剧库载入失败：${esc(e.message)}。请检查网络后点击“更新番剧库”重试。</div>`;document.getElementById('catalogCount').textContent='—';setStatus('获取失败；请稍后重试。');}
+ }finally{loading=false}
+}
+function openPicker(i){
+ activeCell=i;
+ document.getElementById('modalTitle').textContent=`添加到「${state.cells[i].name}」`;
+ document.getElementById('query').value='';
+ document.getElementById('season').value='all';
+ document.getElementById('picker').showModal();
+ renderResults();
+ if(!catalog.length)loadCatalog();
+}
+function renderResults(){
+ const box=document.getElementById('results');
+ if(!catalog.length){if(!loading)box.innerHTML='<div class="loading">番剧库尚未载入。</div>';return}
+ const q=document.getElementById('query').value.trim().toLowerCase(),s=document.getElementById('season').value;
+ const filtered=catalog.filter(a=>(s==='all'||a.season===s)&&(!q||[a.title,a.originalTitle,a.date].filter(Boolean).join(' ').toLowerCase().includes(q)));
+ box.innerHTML=filtered.length?filtered.slice(0,300).map(a=>{
+  const exists=state.cells[activeCell].items.some(x=>x.id===a.id);
+  return `<div class="result">${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" referrerpolicy="no-referrer">`:'<div style="width:42px;height:56px;flex:none;border-radius:6px;background:#263653"></div>'}<div class="info"><strong>${esc(a.title)}</strong><small>${esc(a.season)}</small></div><button data-pick="${esc(a.id)}" ${exists?'disabled':''}>${exists?'已添加':'添加'}</button></div>`;
+ }).join(''):'<div class="loading">没有找到匹配作品。</div>';
+ box.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+  const a=catalog.find(x=>x.id===b.dataset.pick);
+  if(a&&!state.cells[activeCell].items.some(x=>x.id===a.id)){state.cells[activeCell].items.push(a);save();renderResults()}
+ }));
+}
+document.getElementById('query').addEventListener('input',renderResults);
+document.getElementById('season').addEventListener('change',renderResults);
+document.getElementById('close').onclick=()=>document.getElementById('picker').close();
+document.getElementById('refresh').onclick=()=>{catalog=[];document.getElementById('catalogCount').textContent='更新中';loadCatalog(true)};
+document.getElementById('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='2026年度番剧评选-九宫格备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+document.getElementById('import').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const x=JSON.parse(await f.text());if(!Array.isArray(x.cells)||(x.cells.length!==9&&x.cells.length!==12))throw Error();state=migrateState(x);save();alert('导入成功（已适配12个分类）')}
+ catch(_){alert('文件格式不正确')}
+ e.target.value='';
+};
+renderGrid();
+loadCatalog();
+</script>
+</body></html>
